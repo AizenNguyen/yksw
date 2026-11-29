@@ -1,49 +1,61 @@
-#include<bits/stdc++.h>
+#include<iostream>
+#include<algorithm>
+#include<vector>
+#include<map>
+#include<set>
+#include<bitset>
 using namespace std;
-long long n,k,mina,maxa,len,len_max=1;
-int a[200005];
-void brute(){
+bitset<1000006> freq_arr;
+int n,m,x;
+vector<int> a;
+void solve_set(){
+    set<int> st_n;
     for(int i=1;i<=n;i++){
-        mina=maxa=a[i];
-        for(int j=i;j<=n;j++){
-            mina=mina<a[j]?mina:a[j];
-            maxa=maxa>a[j]?maxa:a[j];
-            if(maxa-mina>k) break;
-            else{
-                len=j-i+1;
-                len_max=len_max>len?len_max:len;
-                //for(int l=i;l<=j;l++) cout<<a[l]<<" ";
-                //cout<<'\n';
-            }
-        }
+        cin>>x;
+        st_n.insert(x);
     }
-    cout<<len_max;
+    for(int i=1;i<=m;i++){
+        cin>>x;
+        if(st_n.count(x)==1) a.emplace_back(x);
+    }
+    sort(a.begin(),a.end());
+    for(int v:a) cout<<v<<' ';
 }
-void solve(){
-    long long l,r;
-    l=r=1;
-    mina=maxa=a[r];
-    while(r<=n){
-        mina=mina<a[r]?mina:a[r];
-        maxa=maxa>a[r]?maxa:a[r];
-        if(maxa-mina>k){
-            mina=maxa=a[r];
-            len_max=len_max>r-l?len_max:r-l;
-            l++;
-        }
-        else r++;
+void solve_freq_arr(){
+    for(int i=1;i<=n;i++){
+        cin>>x;
+        if(freq_arr[x]==0) freq_arr[x]=1;
     }
-    len_max=len_max>r-l?len_max:r-l;
-    cout<<len_max;
+    for(int i=1;i<=m;i++){
+        cin>>x;
+        if(freq_arr[x]==1){
+            a.emplace_back(x);
+            freq_arr[x]=2;
+        }
+    }
+    sort(a.begin(),a.end());
+    for(int v:a) cout<<v<<' ';
+}
+void solve_freq(){
+    map<int,int> freq;
+    for(int i=1;i<=n;i++){
+        cin>>x;
+        if(freq[x]==0) freq[x]=1;
+    }
+    for(int i=1;i<=m;i++){
+        cin>>x;
+        if(freq[x]==1){
+            a.emplace_back(x);
+            freq[x]=2;
+        }
+    }
+    sort(a.begin(),a.end());
+    for(int v:a) cout<<v<<' ';
 }
 int main(){
-    if(fopen("CAU2.INP","r")){
-        freopen("CAU2.INP","r",stdin);
-        freopen("CAU2.OUT","w",stdout);
-    }
     ios_base::sync_with_stdio(0);cin.tie(0);
-    cin>>n>>k;
-    for(int i=1;i<=n;i++) cin>>a[i];
-    //brute();
-    solve();
+    cin>>n>>m;
+    //solve_set();
+    //solve_freq_arr();
+    solve_freq();
 }

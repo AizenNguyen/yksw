@@ -12,8 +12,6 @@ void brute(){
 			else{
 				len=j-i+1;
 				len_max=len_max>len?len_max:len;
-				//for(int l=i;l<=j;l++) cout<<a[l]<<" ";
-				//cout<<'\n';
 			}
 		}
 	}
