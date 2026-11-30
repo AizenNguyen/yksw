@@ -5,5 +5,6 @@ int main(){
 	cin>>n>>l>>d;
 	for(int i=1;i<=n;i++){
 		cin>>x;
+		
 	}
 }

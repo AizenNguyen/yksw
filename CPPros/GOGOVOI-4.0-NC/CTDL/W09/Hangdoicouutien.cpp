@@ -1,25 +1,31 @@
-#include<iostream>
-#include<set>
+#include<bits/stdc++.h>
 using namespace std;
+short sz,pq_sz;
+int v,max_val;
 string s;
 int main(){
 	ios_base::sync_with_stdio(0);cin.tie(0);
-	int MAX=-2e9;
 	set<int> st;
+	priority_queue<int> pq;
 	while(cin>>s){
 		if(s=="-"){
-			if(!st.empty()) st.erase(MAX);
-			MAX=-2e9;
+			if(!pq.empty()){
+				max_val=pq.top();
+				while(!pq.empty()&&pq.top()==max_val) pq.pop();
+			}
 		}
 		else{
-			if(st.size()<15000){
-				int sz=s.size(),n=0;
-				for(int i=1;i<sz;i++) n=n*10+(s[i]-'0');
-				st.insert(n);
-				MAX=MAX>n?MAX:n;
+			if(pq.size()<15000){
+				v=0,sz=s.size();
+				for(int i=1;i<sz;i++) v=v*10+(s[i]-'0');
+				pq.push(v);
 			}
 		}
 	}
+	while(!pq.empty()){
+		st.insert(pq.top());
+		pq.pop();
+	}
 	cout<<st.size()<<'\n';
-	for(auto it=st.rbegin();it!=st.rend();it++) cout<<*it<<'\n';
+	for(auto it=st.rbegin();it!=st.rend();++it) cout<<*it<<'\n';
 }
