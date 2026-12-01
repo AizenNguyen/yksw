@@ -13,9 +13,18 @@ void Try(int x){
 	cnt++;
 	Try(x/2);
 }
+void solve_bt(){
+	Try(n);
+	for(auto x:a) cout<<x<<' ';
+}
+void solve_bit(){
+	for(int i=0;i<31;i++)
+		if((n>>i)&1)
+			cout<<i<<' ';
+}
 int main(){
 	ios_base::sync_with_stdio(0);cin.tie(0);
 	cin>>n;
-	Try(n);
-	for(auto x:a) cout<<x<<" ";
+	//solve_bt();
+	solve_bit();
 }
