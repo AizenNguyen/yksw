@@ -7,26 +7,21 @@ long long Rand(long long l,long long r){
 }
 void sinh(){
     ofstream cout("sinh.inp");
-    int n=Rand(1e5-1e4,1e5);
-    int m=Rand(1e5-1e4,1e5);
+    int n=Rand(10000-1000,10000);
+    int m=Rand(1000,10000);
     cout<<n<<" "<<m<<'\n';
     for(int i=1;i<=n;i++){
-        int xi=Rand(-1e6,1e6);
-        cout<<xi<<" ";
-    }
-    cout<<'\n';
-    for(int i=1;i<=m;i++){
-        int xi=Rand(-1e6,1e6);
-        cout<<xi<<" ";
+        int ai=Rand(1000,10000);
+        cout<<ai<<" ";
     }
 }
 int main(){
     int t;
-    for(t=1;t<=1;t++){
+    for(t=1;t<=200;t++){
         sinh();
-        system("trau.exe < sinh.inp > sinh.ans");
-        system("thuat.exe < sinh.inp > sinh.out");
-        if(system("fc sinh.out sinh.ans > nul")){
+        system("/tmp/trau < sinh.inp > sinh.ans");
+        system("/tmp/thuat < sinh.inp > sinh.out");
+        if(system("diff -w sinh.out sinh.ans > /dev/null")){
             cout<<"[-] TEST "<<t<<" WRONG!\n";
             return 0;
         }
