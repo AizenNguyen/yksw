@@ -1,41 +1,27 @@
 #include<bits/stdc++.h>
 using namespace std;
-int n,m,a[100005];
-long long s,res;
-void brute_1(){
+int n,k,l,r,res;
+int pf[100005];
+void sub2(){
+    int min_l=1000005,max_r=0;
     for(int i=1;i<=n;i++){
-        s=0;
-        for(int j=i;j<=n;j++){
-            s+=a[j];
-            if(s<=m) res++;
-            else break;
-        }
+        cin>>l>>r;
+        min_l=min(min_l,l);
+        max_r=max(max_r,r);
+        for(int j=l;j<=r;j++) pf[j]++;
     }
-    cout<<res;
-}
-void brute_2(){
-    for(int i=1;i<=n;i++){
-        s=0;
-        for(int j=i;j<=n;j++){
-            s+=a[j];
-            if(s>m){
-                res+=j-i;
-                break;
-            }
-            if(j==n)
-                res+=j-i+1;
-        }
-    }
+    for(int i=min_l;i<=max_r;i++)
+        if(pf[i]>=k)
+            res++;
     cout<<res;
 }
 int main(){
-    if(fopen("CAU3.INP","r")){
-        freopen("CAU3.INP","r",stdin);
-        freopen("CAU3.OUT","w",stdout);
+    if(fopen("CAU2.inp","r")){
+        freopen("CAU2.inp","r",stdin);
+        freopen("CAU2.out","w",stdout);
     }
-    cin>>n>>m;
-    for(int i=1;i<=n;i++) cin>>a[i];
-    brute_1();
-    //brute_2();
-    //solve();
+    ios_base::sync_with_stdio(0);cin.tie(0);
+    cin>>n>>k;
+    sub2();
+    cerr<<1.0*clock()/CLOCKS_PER_SEC<<'\n';
 }

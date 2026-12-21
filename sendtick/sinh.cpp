@@ -7,17 +7,18 @@ long long Rand(long long l,long long r){
 }
 void sinh(){
     ofstream cout("sinh.inp");
-    int n=Rand(10000-1000,10000);
-    int m=Rand(1000,10000);
-    cout<<n<<" "<<m<<'\n';
+    int n=Rand(3000,3000);
+    int k=Rand(100000,100005);
+    cout<<n<<" "<<k<<'\n';
     for(int i=1;i<=n;i++){
-        int ai=Rand(1000,10000);
-        cout<<ai<<" ";
+        int l=Rand(1,100);
+        int r=Rand(10000,100001);
+        cout<<l<<" "<<r<<'\n';
     }
 }
 int main(){
     int t;
-    for(t=1;t<=200;t++){
+    for(t=1;t<=20000;t++){
         sinh();
         system("/tmp/trau < sinh.inp > sinh.ans");
         system("/tmp/thuat < sinh.inp > sinh.out");
@@ -28,5 +29,5 @@ int main(){
         if(t%100==0) cout<<"Passed "<<t<<" tests...\n";
     }
     cout<<"\n=> ALL TESTS PASSED! ("<<t-1<<" TESTS)";
-    cerr<<1.0*clock()/CLOCKS_PER_SEC<<"s\n";
+    cerr<<'\n'<<1.0*clock()/CLOCKS_PER_SEC<<"s\n";
 }
